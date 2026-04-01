@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visual Hierarchy for Professional Audiences</title>
+<style>
+body { font-family: system-ui, sans-serif; margin:0; background:#ffffff; position:relative; }
+
+/* subtle patterned background */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image: radial-gradient(#006649 2px, transparent 2px);
+  background-size: 20px 20px;
+  background-position: top right;
+  opacity:0.08;
+  pointer-events:none;
+  z-index:0;
+  clip-path: inset(0 0 0 40%);
+}
+
+.rise-block { position:relative; z-index:1; max-width:1000px; margin:4rem auto; padding:3rem; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,0.05); }
+.callout { border-left:6px solid #006649; background:#f4f9f6; padding:1.6rem; margin:2rem 0; }
+.flashcards { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:1.6rem; }
+.flashcard { background:#f5f5f5; padding:2rem; border-radius:8px; cursor:pointer; text-align:center; }
+.flashcard .back { display:none; }
+.flashcard.show .front { display:none; }
+.flashcard.show .back { display:block; }
+.accordion-item { border:1px solid #ddd; margin-bottom:1rem; }
+.accordion-header { padding:1.6rem; cursor:pointer; background:#f7f7f7; }
+.accordion-content { display:none; padding:1.6rem; }
+.accordion-item.open .accordion-content { display:block; }
+.rise-tabs { display:flex; gap:1rem; flex-wrap:wrap; }
+.tab-btn { padding:0.8rem 1.4rem; border:1px solid #ccc; cursor:pointer; background:#fff; }
+.tab-content { display:none; margin-top:1.6rem; }
+.tab-content.active { display:block; }
+</style>
+</head>
+<body>
+
+<section class="rise-block">
+<h2>Visual Hierarchy for Professional Audiences</h2>
+<p>
+Visual hierarchy determines how information is prioritized, interpreted, and acted upon. In asynchronous learning environments, it functions as a substitute for instructor guidance by signaling what matters, what comes next, and how content should be processed.
+</p>
+<p>
+In professional and clinical contexts, poor hierarchy does not simply reduce clarity. It increases cognitive load, slows interpretation, and introduces risk of misreading or omission.
+</p>
+<div class="callout">
+Hierarchy is not decoration. It is a decision structure for attention.
+</div>
+</section>
+
+<section class="rise-block">
+<h2>How Visual Hierarchy Works</h2>
+<p>
+Learners scan before they read. Visual hierarchy shapes that scan path by establishing contrast between elements.
+</p>
+<ul>
+<li>Size signals importance</li>
+<li>Position establishes sequence</li>
+<li>Contrast separates content types</li>
+<li>Spacing defines relationships</li>
+</ul>
+<p>
+When these signals align, interpretation becomes immediate. When they conflict, learners must stop and resolve ambiguity.
+</p>
+<div class="callout">
+If everything is emphasized, nothing is prioritized.
+</div>
+</section>
+
+<section class="rise-block">
+<h2>Core Principles</h2>
+<div class="flashcards">
+<div class="flashcard">
+<div class="front">Contrast</div>
+<div class="back">Differences in color, weight, or size guide attention</div>
+</div>
+<div class="flashcard">
+<div class="front">Alignment</div>
+<div class="back">Consistent structure improves scanning and comprehension</div>
+</div>
+<div class="flashcard">
+<div class="front">Proximity</div>
+<div class="back">Related elements should be visually grouped</div>
+</div>
+<div class="flashcard">
+<div class="front">Repetition</div>
+<div class="back">Consistent patterns reinforce meaning</div>
+</div>
+</div>
+</section>
+
+<section class="rise-block">
+<h2>Applying Hierarchy in Coursework</h2>
+<div class="rise-tabs">
+<button class="tab-btn" onclick="openTab(event,'tab1')">Discussion Posts</button>
+<button class="tab-btn" onclick="openTab(event,'tab2')">Assignments</button>
+<button class="tab-btn" onclick="openTab(event,'tab3')">Readings</button>
+</div>
+<div id="tab1" class="tab-content">
+<p>
+Use headers and spacing to distinguish prompt, response, and peer interaction. Avoid presenting all text in uniform blocks.
+</p>
+</div>
+<div id="tab2" class="tab-content">
+<p>
+Break instructions into stages. Use bold labels to separate requirements from context.
+</p>
+</div>
+<div id="tab3" class="tab-content">
+<p>
+Structure readings with clear sections. Highlight key concepts rather than relying on full-text emphasis.
+</p>
+</div>
+</section>
+
+<section class="rise-block">
+<h2>Common Errors</h2>
+<div class="accordion-item">
+<div class="accordion-header">Overuse of Bold Text</div>
+<div class="accordion-content">
+<p>
+When everything is bolded, emphasis is lost. Reserve emphasis for truly critical elements.
+</p>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">Lack of Spacing</div>
+<div class="accordion-content">
+<p>
+Dense content appears more complex than it is. Spacing improves comprehension speed.
+</p>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">Inconsistent Structure</div>
+<div class="accordion-content">
+<p>
+Changing layout patterns forces learners to relearn how to navigate each page.
+</p>
+</div>
+</div>
+</section>
+
+<section class="rise-block">
+<h2>Practical Application</h2>
+<p>
+Before submitting coursework, evaluate how information is presented rather than only what is written.
+</p>
+<ul>
+<li>Are key ideas visually distinct</li>
+<li>Is the sequence clear without rereading</li>
+<li>Are sections logically grouped</li>
+<li>Is unnecessary emphasis removed</li>
+</ul>
+<p>
+These adjustments improve clarity without changing content quality.
+</p>
+<div class="callout">
+Clear structure reduces effort required to demonstrate understanding.
+</div>
+</section>
+
+<script>
+document.querySelectorAll('.flashcard').forEach(card => {
+card.addEventListener('click',()=>card.classList.toggle('show'));
+});
+
+document.querySelectorAll('.accordion-header').forEach(h=>{
+h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+
+function openTab(evt,id){
+document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
